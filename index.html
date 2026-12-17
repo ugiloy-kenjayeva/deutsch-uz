@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschUz - Artikl Treneri</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 340px;
+        }
+        h1 {
+            color: #1e293b;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        .score {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .word-box {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 25px 10px;
+            margin-bottom: 20px;
+        }
+        .german-word {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        .uzbek-meaning {
+            font-size: 16px;
+            color: #475569;
+            margin-top: 8px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.1s;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .btn-der { background-color: #2563eb; } /* Ko'k - der */
+        .btn-die { background-color: #dc2626; } /* Qizil - die */
+        .btn-das { background-color: #16a34a; } /* Yashil - das */
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>DeutschUz 🇩🇪</h1>
+    <div class="score">To'g'ri javoblar: <span id="score">0</span> / <span id="total">0</span></div>
+    
+    <div class="word-box">
+        <div class="german-word" id="word">Tisch</div>
+        <div class="uzbek-meaning" id="meaning">Stol</div>
+    </div>
+
+    <div class="buttons">
+        <button class="btn-der" onclick="checkAnswer('der')">der</button>
+        <button class="btn-die" onclick="checkAnswer('die')">die</button>
+        <button class="btn-das" onclick="checkAnswer('das')">das</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+</div>
+
+<script>
+    // Yangi so'zlarni shu ro'yxatga qo'shishingiz mumkin
+    const words = [
+        { word: "Tisch", article: "der", meaning: "Stol" },
+        { word: "Buch", article: "das", meaning: "Kitob" },
+        { word: "Lampe", article: "die", meaning: "Chiroq" },
+        { word: "Apfel", article: "der", meaning: "Olma" },
+        { word: "Haus", article: "das", meaning: "Uy" },
+        { word: "Katze", article: "die", meaning: "Mushuk" },
+        { word: "Computer", article: "der", meaning: "Kompyuter" },
+        { word: "Auto", article: "das", meaning: "Mashina" },
+        { word: "Schule", article: "die", meaning: "Maktab" },
+        { word: "Wasser", article: "das", meaning: "Suv" }
+    ];
+
+    let currentWordIndex = 0;
+    let score = 0;
+    let total = 0;
+
+    function loadWord() {
+        currentWordIndex = Math.floor(Math.random() * words.length);
+        const current = words[currentWordIndex];
+        document.getElementById("word").innerText = current.word;
+        document.getElementById("meaning").innerText = current.meaning;
+        document.getElementById("feedback").innerText = "";
+    }
+
+    function checkAnswer(selected) {
+        const current = words[currentWordIndex];
+        const feedback = document.getElementById("feedback");
+        total++;
+
+        if (selected === current.article) {
+            score++;
+            feedback.style.color = "#16a34a";
+            feedback.innerText = `To'g'ri! ${current.article} ${current.word}`;
+        } else {
+            feedback.style.color = "#dc2626";
+            feedback.innerText = `Xato! To'g'risi: ${current.article} ${current.word}`;
+        }
+
+        document.getElementById("score").innerText = score;
+        document.getElementById("total").innerText = total;
+
+        setTimeout(loadWord, 1200);
+    }
+
+    loadWord();
+</script>
+
+</body>
+</html>
